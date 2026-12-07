@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070711">
+  <meta name="description" content="A little universe, created just for you. An advance celebration of a very special 20th birthday.">
+  <title>Written in the Stars — A 20th Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #070711;
+      --ink: #100e20;
+      --gold: #f3d899;
+      --gold-bright: #ffe9ae;
+      --lavender: #c9a9ff;
+      --rose: #ffb6d2;
+      --muted: #b7b2c8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--night);
+      color: #fffaf1;
+      font-family: var(--sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    ::selection { background: #d7b6ff; color: #160f28; }
+    [hidden] { display: none !important; }
+
+    #universe {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .8;
+    }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 14% 30%, rgba(84, 45, 122, .16), transparent 38%),
+        radial-gradient(ellipse at 82% 65%, rgba(29, 61, 132, .14), transparent 40%),
+        linear-gradient(180deg, #080813 0%, #090815 48%, #080710 100%);
+    }
+    .ambient::before, .ambient::after {
+      position: absolute;
+      content: "";
+      width: 1px;
+      height: 1px;
+      top: -10%;
+      left: 12%;
+      background: transparent;
+      box-shadow:
+        9vw 16vh 1px 1px rgba(255,255,255,.62), 23vw 42vh 1px 0 rgba(207,189,255,.8),
+        37vw 11vh 1px 1px rgba(255,226,174,.75), 49vw 57vh 1px 0 rgba(255,255,255,.65),
+        61vw 26vh 1px 1px rgba(218,190,255,.68), 74vw 71vh 1px 0 rgba(255,255,255,.62),
+        89vw 20vh 1px 1px rgba(255,215,164,.7), 96vw 46vh 1px 0 rgba(255,255,255,.7),
+        16vw 82vh 1px 1px rgba(255,255,255,.6), 32vw 73vh 1px 0 rgba(196,177,255,.72),
+        55vw 88vh 1px 1px rgba(255,255,255,.55), 82vw 10vh 1px 0 rgba(255,255,255,.72);
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    .ambient::after { left: 4%; top: 3%; opacity: .48; transform: scale(1.7); animation-delay: -2s; }
+    @keyframes twinkle { to { opacity: .25; } }
+    .shooting-star {
+      position: fixed;
+      z-index: 1;
+      top: 16%;
+      left: 72%;
+      width: 130px;
+      height: 1px;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,239,202,.95), transparent);
+      transform: rotate(-35deg);
+      animation: shoot 8s linear infinite;
+    }
+    .shooting-star:nth-child(2) { top: 42%; left: 38%; animation-delay: 4s; transform: rotate(-30deg) scale(.7); }
+    @keyframes shoot {
+      0%, 74% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+      76% { opacity: .9; }
+      83% { opacity: 0; transform: translate(-230px,170px) rotate(-35deg); }
+      100% { opacity: 0; }
+    }
+
+    .site-nav {
+      position: fixed;
+      z-index: 8;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      min-height: 72px;
+      padding: 14px clamp(18px, 5vw, 76px);
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: linear-gradient(180deg, rgba(7,7,17,.88), rgba(7,7,17,.32));
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: clamp(12px, 2.4vw, 32px); align-items: center; }
+    .nav-links a {
+      color: #d2ccdf;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .sound-controls { display: flex; gap: 8px; align-items: center; }
+    .sound-toggle {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 12px;
+      border: 1px solid rgba(243,216,153,.28);
+      border-radius: 999px;
+      background: rgba(15,13,28,.58);
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .sound-toggle:hover { background: rgba(243,216,153,.12); }
+    .sound-icon { font-size: 14px; }
+
+    main { position: relative; z-index: 2; }
+    section { position: relative; padding: 125px 24px; }
+    .section-inner { width: min(100%, 1040px); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(35px, 5.3vw, 64px);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+    .gold-text {
+      color: var(--gold-bright);
+      background: linear-gradient(105deg, #fff4d6, #eacb87 52%, #fff0c8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-copy {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .center { text-align: center; }
+    .outline-button, .gold-button, .text-button {
+      display: inline-flex;
+      min-height: 48px;
+      padding: 0 23px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .17em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .outline-button {
+      border: 1px solid rgba(243,216,153,.68);
+      background: rgba(15,13,28,.48);
+      color: var(--gold-bright);
+    }
+    .outline-button:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(232,190,111,.18); background: rgba(243,216,153,.09); }
+    .gold-button {
+      border: 0;
+      background: linear-gradient(110deg, #f8e5b7, #d6aa59);
+      color: #211628;
+    }
+    .gold-button:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(243,216,153,.23); }
+    .text-button { min-height: auto; padding: 10px; border: 0; background: transparent; color: var(--muted); }
+    .text-button:hover { color: white; }
+
+    .midnight-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      background: #030308;
+      transition: opacity 1.4s ease, visibility 1.4s ease;
+    }
+    .midnight-gate::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      opacity: 0;
+      background:
+        radial-gradient(ellipse at 50% 49%, rgba(68,45,95,.32), transparent 40%),
+        radial-gradient(circle at 20% 30%, rgba(235,209,255,.8) 0 1px, transparent 2px),
+        radial-gradient(circle at 75% 65%, rgba(255,230,182,.8) 0 1px, transparent 2px);
+      animation: revealSky 3.2s ease 1.2s forwards;
+    }
+    .midnight-gate.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes revealSky { to { opacity: 1; } }
+    .gate-content { position: relative; width: min(100%, 660px); text-align: center; }
+    .gate-orbit {
+      display: grid;
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 38px;
+      place-items: center;
+      border: 1px solid rgba(244,215,153,.28);
+      border-radius: 50%;
+      box-shadow: 0 0 80px rgba(184,130,245,.08), inset 0 0 34px rgba(255,224,171,.07);
+      animation: orbitPulse 3.2s ease-in-out infinite;
+    }
+    .gate-clock {
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: 39px;
+      letter-spacing: .04em;
+      text-shadow: 0 0 26px rgba(245,207,129,.45);
+    }
+    @keyframes orbitPulse { 50% { box-shadow: 0 0 92px rgba(184,130,245,.2), inset 0 0 52px rgba(255,224,171,.13); transform: scale(1.035); } }
+    .gate-kicker { color: var(--lavender); font-size: 9px; letter-spacing: .35em; text-transform: uppercase; }
+    .gate-line {
+      margin: 18px auto 10px;
+      color: #f7f1ff;
+      font-family: var(--serif);
+      font-size: clamp(23px, 4vw, 37px);
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1.8s forwards;
+    }
+    .gate-line.second { margin-top: 0; color: #c8c0d8; font-size: clamp(18px, 3vw, 25px); animation-delay: 2.8s; }
+    .gate-content .outline-button { margin-top: 30px; opacity: 0; animation: fadeUp 1s ease 4s forwards; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      display: grid;
+      min-height: 720px;
+      min-height: min(860px, 100svh);
+      padding-top: 145px;
+      padding-bottom: 96px;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-inner { width: min(100%, 850px); margin: 0 auto; }
+    .hero h1 { margin-bottom: 15px; font-size: clamp(55px, 10vw, 112px); line-height: .98; }
+    .hero-date {
+      display: inline-block;
+      margin: 15px 0 28px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: .28em;
+    }
+    .hero h3 { margin: 0 0 18px; color: var(--rose); font-size: clamp(20px, 3vw, 27px); }
+    .hero-copy { max-width: 625px; margin: 0 auto 16px; color: #c5bfd1; font-size: clamp(15px, 2vw, 17px); line-height: 1.85; }
+    .hero-subcopy { max-width: 560px; margin: 0 auto 32px; color: #928ba5; font-size: 14px; line-height: 1.8; }
+    .hero-title-small { margin-bottom: 0; color: #e9e3f2; font-family: var(--serif); font-size: clamp(22px, 4vw, 34px); font-weight: 400; }
+    .scroll-cue {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      color: #a9a0b8;
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+    .scroll-cue::after { display: block; width: 1px; height: 30px; margin: 12px auto 0; background: linear-gradient(var(--gold), transparent); content: ""; }
+
+    .countdown-section { padding-top: 128px; padding-bottom: 140px; }
+    .countdown-shell {
+      position: relative;
+      width: min(100%, 820px);
+      margin: 50px auto 32px;
+      padding: clamp(30px, 7vw, 60px);
+      border: 1px solid rgba(243,216,153,.18);
+      background: linear-gradient(145deg, rgba(26,21,43,.73), rgba(14,13,30,.55));
+      box-shadow: 0 24px 100px rgba(0,0,0,.24), inset 0 0 50px rgba(162,122,225,.04);
+    }
+    .countdown-shell::before, .countdown-shell::after {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      border-color: var(--gold);
+      border-style: solid;
+      content: "";
+      opacity: .7;
+    }
+    .countdown-shell::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+    .countdown-shell::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+    .countdown-dial {
+      position: relative;
+      display: grid;
+      width: clamp(190px, 30vw, 250px);
+      aspect-ratio: 1;
+      margin: 0 auto 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(from -90deg, rgba(255,215,139,.92) var(--progress, 0%), rgba(196,167,255,.5) var(--progress, 0%) 28%, rgba(255,255,255,.05) 28% 100%);
+      box-shadow: 0 0 52px rgba(211,171,255,.09);
+      transition: background 1s linear;
+    }
+    .countdown-dial::before { position: absolute; inset: 5px; border-radius: 50%; background: #151226; content: ""; }
+    .dial-core { position: relative; z-index: 1; text-align: center; }
+    .dial-core strong { display: block; color: var(--gold-bright); font-family: var(--serif); font-size: 50px; font-weight: 400; }
+    .dial-core span { color: #c9c0d5; font-size: 9px; letter-spacing: .23em; text-transform: uppercase; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .time-unit { padding: 15px 8px; border-top: 1px solid rgba(255,255,255,.1); }
+    .time-unit strong { display: block; color: #fff6e3; font-family: var(--serif); font-size: clamp(28px, 5vw, 42px); font-weight: 400; font-variant-numeric: tabular-nums; }
+    .time-unit span { display: block; margin-top: 5px; color: #aaa3b8; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .countdown-note { max-width: 640px; margin: 0 auto; color: #aaa3b8; font-size: 14px; line-height: 1.8; }
+    .advance-note { margin: 24px auto 0; color: var(--gold); font-family: var(--serif); font-size: 16px; font-style: italic; }
+    .celebration-inline { padding: 26px 0; color: var(--gold-bright); font-family: var(--serif); font-size: clamp(26px, 5vw, 42px); }
+
+    #mesha { overflow: hidden; }
+    .aries-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .aries-art { position: relative; display: grid; min-height: 420px; place-items: center; }
+    .aries-orbit {
+      position: absolute;
+      width: min(80%, 330px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(242,211,148,.22);
+      border-radius: 50%;
+      animation: rotateOrbit 55s linear infinite;
+    }
+    .aries-orbit::before, .aries-orbit::after { position: absolute; inset: 13%; border: 1px solid rgba(194,157,255,.15); border-radius: 50%; content: ""; }
+    .aries-orbit::after { inset: -10%; border-color: rgba(255,255,255,.08); }
+    @keyframes rotateOrbit { to { transform: rotate(360deg); } }
+    .aries-constellation { position: relative; width: min(68%, 290px); overflow: visible; filter: drop-shadow(0 0 13px rgba(247,207,128,.7)); }
+    .aries-constellation line { stroke: rgba(249,218,156,.72); stroke-width: 1.2; }
+    .aries-constellation circle { fill: #fff0bc; }
+    .aries-constellation .small-star { fill: #d7bcff; }
+    .aries-mark { position: absolute; bottom: 38px; color: var(--gold); font-family: var(--serif); font-size: 28px; }
+    .aries-copy { max-width: 500px; }
+    .aries-copy .section-copy { margin: 0; }
+    .aries-quote { margin-top: 26px; color: #e9dcbf; font-family: var(--serif); font-size: 19px; line-height: 1.8; }
+
+    .appreciation-section { padding-top: 135px; padding-bottom: 135px; }
+    .message-list { width: min(100%, 800px); margin: 65px auto 0; }
+    .message-card {
+      position: relative;
+      margin: 15px 0;
+      padding: 24px 30px 24px 56px;
+      border-left: 1px solid rgba(243,216,153,.32);
+      color: #e8e1ef;
+      font-family: var(--serif);
+      font-size: clamp(18px, 2.6vw, 24px);
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease, border-color .4s ease;
+    }
+    .message-card::before { position: absolute; top: 35px; left: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); content: ""; }
+    .message-card.visible { opacity: 1; transform: translateY(0); }
+    .message-card:hover { border-color: var(--gold); }
+    .message-card.typing::after { display: inline-block; margin-left: 2px; color: var(--gold-bright); content: "▏"; animation: caretBlink .8s steps(2, start) infinite; }
+    @keyframes caretBlink { to { visibility: hidden; } }
+
+    .wishes-section { overflow: hidden; }
+    .wishes-grid {
+      display: grid;
+      width: min(100%, 850px);
+      margin: 56px auto 28px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(17px, 4vw, 42px);
+    }
+    .wish-star {
+      position: relative;
+      display: grid;
+      min-height: 105px;
+      padding: 8px 0;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: transform .3s ease;
+    }
+    .wish-star:hover { transform: translateY(-7px) scale(1.08); }
+    .wish-star:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+    .wish-star .star-shape {
+      color: #f4d18c;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      text-shadow: 0 0 8px rgba(255,223,160,.8), 0 0 24px rgba(209,157,255,.58);
+      animation: starPulse 2.8s ease-in-out infinite alternate;
+    }
+    .wish-star:nth-child(3n) .star-shape { color: #d7baff; animation-delay: -1s; }
+    .wish-star:nth-child(4n) .star-shape { color: #ffb8d7; animation-delay: -1.6s; }
+    .wish-star.selected .star-shape { color: #fff3c9; filter: brightness(1.7); text-shadow: 0 0 18px #ffe4a6, 0 0 46px #f4d18c; }
+    @keyframes starPulse { to { filter: brightness(1.6); text-shadow: 0 0 14px currentColor, 0 0 34px currentColor; } }
+    .wish-star .star-number { position: absolute; top: 63%; color: #c9c1d2; font-size: 9px; letter-spacing: .1em; }
+    .wishes-hint { color: #a59db1; font-size: 12px; }
+    .wish-dialog, .photo-dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      padding: 24px;
+      place-items: center;
+      background: rgba(5,4,12,.84);
+      backdrop-filter: blur(12px);
+    }
+    .dialog-card {
+      position: relative;
+      width: min(100%, 520px);
+      padding: 52px 36px 40px;
+      border: 1px solid rgba(243,216,153,.36);
+      background: radial-gradient(ellipse at 50% 0, rgba(95,65,123,.3), transparent 65%), #12101f;
+      box-shadow: 0 20px 90px rgba(0,0,0,.5);
+      text-align: center;
+      animation: dialogIn .35s ease both;
+    }
+    @keyframes dialogIn { from { opacity: 0; transform: translateY(15px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .dialog-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font-size: 19px;
+    }
+    .dialog-star { margin-bottom: 18px; color: var(--gold-bright); font-size: 35px; text-shadow: 0 0 22px rgba(255,221,157,.6); }
+    .dialog-card h3 { margin-bottom: 16px; color: var(--gold-bright); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
+    .dialog-card p { margin-bottom: 0; color: #f0eaf5; font-family: var(--serif); font-size: 23px; line-height: 1.65; }
+
+    .letter-section { padding-top: 135px; padding-bottom: 145px; }
+    .envelope-wrap { display: grid; margin: 66px auto 0; place-items: center; }
+    .envelope-button {
+      position: relative;
+      display: block;
+      width: min(100%, 390px);
+      height: 245px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 900px;
+    }
+    .envelope-back {
+      position: absolute;
+      inset: 15px 5px 5px;
+      border: 1px solid rgba(255,223,159,.6);
+      background: linear-gradient(145deg, #bb8b4e, #755038);
+      box-shadow: 0 18px 48px rgba(0,0,0,.35), 0 0 34px rgba(243,198,115,.14);
+    }
+    .envelope-letter-preview {
+      position: absolute;
+      right: 22px;
+      bottom: 15px;
+      left: 22px;
+      height: 185px;
+      padding: 30px 20px;
+      background: #f6ecd7;
+      color: #57463d;
+      font-family: var(--serif);
+      font-size: 17px;
+      transition: transform .9s cubic-bezier(.2,.8,.2,1);
+    }
+    .envelope-flap {
+      position: absolute;
+      z-index: 2;
+      top: 15px;
+      left: 5px;
+      width: calc(100% - 10px);
+      height: 145px;
+      border-top: 1px solid rgba(255,243,210,.8);
+      background: linear-gradient(150deg, #e8c17b, #b27b41);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0;
+      transition: transform .8s cubic-bezier(.2,.8,.2,1);
+    }
+    .envelope-front {
+      position: absolute;
+      z-index: 3;
+      right: 5px;
+      bottom: 5px;
+      left: 5px;
+      height: 160px;
+      background: linear-gradient(30deg, #9d6940, #d5a25e 53%, #a87948);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+    }
+    .envelope-seal {
+      position: absolute;
+      z-index: 4;
+      top: 109px;
+      left: calc(50% - 24px);
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(255,240,201,.8);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffe4a6, #9f603a);
+      color: #fff0c6;
+      font-size: 20px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.27);
+      transition: opacity .35s ease;
+    }
+    .envelope-button:hover:not(.opened) { transform: translateY(-4px); }
+    .envelope-button.opened .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+    .envelope-button.opened .envelope-letter-preview { transform: translateY(-120px); }
+    .envelope-button.opened .envelope-seal { opacity: 0; }
+    .envelope-caption { margin: 18px 0 0; color: var(--gold); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .letter-content {
+      width: min(100%, 680px);
+      max-height: 0;
+      margin: 0 auto;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 1.1s ease, opacity .8s ease, margin .8s ease;
+    }
+    .letter-content.revealed { max-height: 850px; margin-top: 34px; opacity: 1; }
+    .letter-paper {
+      padding: clamp(28px, 7vw, 58px);
+      border: 1px solid rgba(243,216,153,.3);
+      background: linear-gradient(140deg, rgba(25,21,34,.97), rgba(19,18,30,.97));
+      box-shadow: inset 0 0 55px rgba(255,221,158,.035);
+      color: #ded7e6;
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+    .letter-paper .letter-greeting { color: var(--gold-bright); font-size: 20px; }
+    .letter-paper .letter-signoff { color: #ffc2d9; }
+
+    .gallery-section { padding-top: 120px; padding-bottom: 135px; }
+    .gallery-toolbar { display: flex; margin: 35px auto 20px; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .upload-button {
+      position: relative;
+      display: inline-flex;
+      min-height: 44px;
+      padding: 0 18px;
+      align-items: center;
+      border: 1px solid rgba(243,216,153,.55);
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: background .25s ease;
+    }
+    .upload-button:hover { background: rgba(243,216,153,.1); }
+    .upload-button input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .gallery-hint { color: #948da2; font-size: 12px; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 28px;
+      align-items: center;
+      padding: 24px 0;
+    }
+    .photo-empty {
+      grid-column: 1 / -1;
+      display: grid;
+      min-height: 220px;
+      padding: 24px;
+      place-items: center;
+      border: 1px dashed rgba(243,216,153,.25);
+      color: #b0a8bc;
+      text-align: center;
+    }
+    .photo-empty span { display: block; margin-top: 9px; color: #827a91; font-size: 12px; }
+    .polaroid {
+      position: relative;
+      padding: 11px 11px 38px;
+      background: #f6f0e6;
+      box-shadow: 0 14px 35px rgba(0,0,0,.4), 0 0 15px rgba(210,172,255,.13);
+      cursor: zoom-in;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .35s ease, box-shadow .35s ease;
+      animation: photoFloat 5s ease-in-out infinite alternate;
+    }
+    .polaroid:nth-child(even) { animation-delay: -2.5s; }
+    .polaroid:hover { z-index: 1; box-shadow: 0 23px 50px rgba(0,0,0,.55), 0 0 25px rgba(235,201,255,.24); transform: rotate(0) scale(1.045) !important; }
+    @keyframes photoFloat { to { translate: 0 -7px; } }
+    .polaroid img { display: block; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; background: #242036; }
+    .polaroid figcaption { position: absolute; right: 8px; bottom: 9px; left: 8px; overflow: hidden; color: #4a3d3c; font-family: var(--serif); font-size: 14px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+    .photo-dialog img { display: block; max-width: min(88vw, 900px); max-height: 84vh; object-fit: contain; box-shadow: 0 10px 60px #000; }
+    .photo-dialog .dialog-close { top: 18px; right: 20px; width: 44px; height: 44px; }
+
+    .final-section { min-height: 850px; padding-top: 100px; padding-bottom: 100px; overflow: hidden; }
+    .final-canvas {
+      display: block;
+      width: min(100%, 760px);
+      height: clamp(220px, 45vw, 380px);
+      margin: 0 auto -15px;
+    }
+    .final-copy { position: relative; z-index: 1; }
+    .final-copy h2 { font-size: clamp(30px, 5vw, 56px); }
+    .final-date { margin: 21px 0; color: var(--gold); font-family: var(--serif); font-size: 25px; letter-spacing: .13em; }
+    .final-note { max-width: 590px; margin: 0 auto 24px; color: #beb7c9; font-size: 15px; line-height: 1.9; }
+    .advance-shout { margin: 30px auto 20px; color: #ffc2d9; font-family: var(--serif); font-size: clamp(20px, 3.5vw, 30px); }
+    .universe-signoff { margin-top: 54px; color: #9d94ad; font-size: 9px; letter-spacing: .26em; text-transform: uppercase; }
+    .replay-button { margin-top: 22px; }
+    footer { position: relative; z-index: 1; padding: 24px; border-top: 1px solid rgba(255,255,255,.06); color: #827b91; font-size: 10px; letter-spacing: .1em; text-align: center; }
+
+    .birthday-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      padding: 24px;
+      place-items: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, rgba(107,62,132,.35), transparent 58%), rgba(6,5,14,.97);
+      text-align: center;
+      animation: birthdayIn 1.2s ease both;
+    }
+    @keyframes birthdayIn { from { opacity: 0; } to { opacity: 1; } }
+    #fireworks { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .birthday-content { position: relative; z-index: 1; max-width: 900px; }
+    .birthday-content .eyebrow { animation: fadeUp .8s ease .4s both; }
+    .birthday-content h2 { margin: 20px 0; color: #ffdfa0; font-size: clamp(48px, 10vw, 104px); text-shadow: 0 0 46px rgba(255,203,111,.4); animation: birthdayGlow 2s ease-in-out infinite alternate; }
+    .birthday-age { display: inline-block; color: #fff1bd; animation: agePop 1.5s cubic-bezier(.2,.8,.2,1) .6s both, birthdayGlow 2s ease-in-out infinite alternate; }
+    @keyframes agePop { from { opacity: 0; transform: scale(.2) rotate(-18deg); } 70% { opacity: 1; transform: scale(1.18) rotate(5deg); } to { transform: scale(1) rotate(0); } }
+    @keyframes birthdayGlow { to { text-shadow: 0 0 72px rgba(255,203,111,.7), 0 0 120px rgba(255,150,199,.2); } }
+    .birthday-content p { max-width: 650px; margin: 0 auto 32px; color: #e3d9ee; font-family: var(--serif); font-size: clamp(18px, 3vw, 27px); line-height: 1.7; }
+    .birthday-close { position: absolute; z-index: 2; top: 22px; right: 22px; }
+    .cursor-glow {
+      position: fixed;
+      z-index: 15;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(255,225,164,.65);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 0 18px rgba(243,216,153,.3), inset 0 0 12px rgba(211,174,255,.2);
+      transform: translate(-50%, -50%);
+      transition: opacity .25s ease, width .2s ease, height .2s ease;
+    }
+    .cursor-glow::after { position: absolute; inset: 9px; border-radius: 50%; background: #ffe6b0; box-shadow: 0 0 12px #ffe6b0; content: ""; }
+    .cursor-glow.is-visible { opacity: .8; }
+
+    @media (max-width: 740px) {
+      .site-nav { min-height: 64px; padding: 12px 16px; }
+      .brand { font-size: 13px; }
+      .nav-links { display: none; }
+      section { padding-right: 20px; padding-left: 20px; }
+      .hero { min-height: 780px; min-height: 100svh; padding-top: 115px; }
+      .countdown-shell { margin-top: 38px; padding: 35px 20px; }
+      .countdown-grid { gap: 5px; }
+      .time-unit { padding: 12px 3px; }
+      .time-unit span { font-size: 8px; letter-spacing: .12em; }
+      .aries-layout { grid-template-columns: 1fr; gap: 8px; }
+      .aries-art { min-height: 340px; order: 2; }
+      .aries-copy { margin: 0 auto; text-align: center; }
+      .aries-copy .section-copy { margin: 0 auto; }
+      .aries-quote { font-size: 17px; }
+      .message-card { padding: 20px 10px 20px 30px; }
+      .wishes-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .wish-star { min-height: 82px; }
+      .wish-star .star-number { top: 62%; }
+      .envelope-button { transform: scale(.88); }
+      .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .final-section { min-height: 760px; }
+    }
+    @media (max-width: 400px) {
+      .sound-toggle { padding: 8px 9px; }
+      .sound-label { display: none; }
+      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+      .wishes-grid { grid-template-columns: repeat(4, 1fr); }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+      .dialog-card { padding: 48px 23px 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      #universe { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span class="shooting-star"></span><span class="shooting-star"></span></div>
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="#home">Written in the Stars ✦</a>
+    <div class="nav-links">
+      <a href="#countdown">Countdown</a>
+      <a href="#mesha">Mesha</a>
+      <a href="#wishes">20 wishes</a>
+      <a href="#letter">Your letter</a>
+      <a href="#gallery">Memories</a>
+    </div>
+    <div class="sound-controls" aria-label="Ambient music controls">
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Play ambient background music">
+        <span class="sound-icon" aria-hidden="true">▶</span><span class="sound-label">Play</span>
+      </button>
+      <button class="sound-toggle" id="mute-toggle" type="button" aria-pressed="false" aria-label="Mute ambient background music" disabled>
+        <span class="sound-icon" aria-hidden="true">♪</span><span class="sound-label">Mute</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="midnight-gate" id="midnight-gate" role="dialog" aria-label="The midnight experience">
+    <div class="gate-content">
+      <p class="gate-kicker">A moment written in the stars</p>
+      <div class="gate-orbit"><span class="gate-clock">12:06 <small style="font: 400 12px var(--sans); letter-spacing: .18em;">AM</small></span></div>
+      <p class="gate-line">Somewhere in this universe, a beautiful story began at 12:06 AM.</p>
+      <p class="gate-line second">That moment gave this world someone truly special.</p>
+      <button class="outline-button" id="discover-button" type="button">Enter your universe <span>✧</span></button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <p class="eyebrow">A little universe, created just for you</p>
+        <h1 class="gold-text">Written<br>in the Stars</h1>
+        <span class="hero-date">29 DECEMBER 2026 &nbsp;·&nbsp; 12:06 AM</span>
+        <h3>Hey Birthday Star! 🌟</h3>
+        <p class="hero-copy">Your birthday hasn't arrived yet, but why wait for the special day to remind you how wonderful you are?</p>
+        <p class="hero-subcopy">Someone decided to send a little piece of the universe your way before your big day.</p>
+        <p class="hero-title-small">Your 20th chapter is <span class="gold-text">approaching!</span></p>
+        <button class="gold-button" type="button" data-scroll="#countdown" style="margin-top:30px">Take me to the countdown <span>↓</span></button>
+      </div>
+      <a class="scroll-cue" href="#countdown">The journey begins</a>
+    </section>
+
+    <section class="countdown-section center" id="countdown">
+      <div class="section-inner">
+        <p class="eyebrow">The stars are counting with you</p>
+        <h2>Your 20th chapter<br>is <span class="gold-text">getting closer...</span></h2>
+        <p class="section-copy">A new decade is waiting just around the corner. Take a breath, look how far you've come, and let the magic find you.</p>
+        <div class="countdown-shell" id="countdown-shell" aria-live="polite">
+          <div class="countdown-dial" id="countdown-dial">
+            <div class="dial-core"><strong>20</strong><span>beautiful years</span></div>
+          </div>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-unit"><strong id="days">—</strong><span>Days</span></div>
+            <div class="time-unit"><strong id="hours">—</strong><span>Hours</span></div>
+            <div class="time-unit"><strong id="minutes">—</strong><span>Minutes</span></div>
+            <div class="time-unit"><strong id="seconds">—</strong><span>Seconds</span></div>
+          </div>
+          <div class="celebration-inline" id="countdown-celebration" hidden>It's your day. Let the universe celebrate you! ✨</div>
+        </div>
+        <p class="countdown-note">20 years of existence, countless memories and an entire universe of possibilities waiting ahead.</p>
+        <p class="advance-note" id="advance-note">A little advance birthday wish, sent with all the love in the universe. ✨</p>
+      </div>
+    </section>
+
+    <section id="mesha">
+      <div class="section-inner aries-layout">
+        <div class="aries-copy">
+          <p class="eyebrow">Written in your stars · ♈</p>
+          <h2><span class="gold-text">Born under the</span><br>stars of Mesha</h2>
+          <p class="section-copy">May your courage always be stronger than your fears. May your determination take you towards your biggest dreams. May you always have the confidence to create a life that makes you proud.</p>
+          <p class="aries-quote">The boldest journeys begin with the courage to be yourself.</p>
+        </div>
+        <div class="aries-art" aria-label="A glowing Aries constellation">
+          <div class="aries-orbit"></div>
+          <svg class="aries-constellation" viewBox="0 0 300 260" role="img" aria-label="Mesha constellation">
+            <line x1="52" y1="173" x2="95" y2="112"/><line x1="95" y1="112" x2="143" y2="151"/>
+            <line x1="143" y1="151" x2="197" y2="91"/><line x1="197" y1="91" x2="244" y2="125"/>
+            <line x1="95" y1="112" x2="108" y2="51"/><line x1="197" y1="91" x2="183" y2="40"/>
+            <circle cx="52" cy="173" r="5"/><circle cx="95" cy="112" r="6"/><circle cx="143" cy="151" r="4"/>
+            <circle cx="197" cy="91" r="7"/><circle cx="244" cy="125" r="5"/><circle class="small-star" cx="108" cy="51" r="3"/>
+            <circle class="small-star" cx="183" cy="40" r="3"/>
+          </svg>
+          <span class="aries-mark">♈ &nbsp; MESHA</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="appreciation-section" id="appreciation">
+      <div class="section-inner center">
+        <p class="eyebrow">A truth the whole universe knows</p>
+        <h2>The best child<br><span class="gold-text">in this universe</span></h2>
+        <div class="message-list">
+          <p class="message-card">If I had to search this entire universe for the best child, I wouldn't need to travel through billions of galaxies. Because someone like YOU is already one of a kind.</p>
+          <p class="message-card">You are special in ways you might not even realise.</p>
+          <p class="message-card">Never let the world make you question your worth.</p>
+          <p class="message-card">You deserve happiness, success, genuine friendships, endless laughter and all the beautiful things life has to offer.</p>
+          <p class="message-card">Your existence itself is something worth celebrating.</p>
+          <p class="message-card">Among billions of stars, never forget that your light is uniquely yours.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wishes-section center" id="wishes">
+      <div class="section-inner">
+        <p class="eyebrow">One star for every year</p>
+        <h2><span class="gold-text">20 wishes</span> for your<br>20th birthday</h2>
+        <p class="section-copy">The universe tucked a wish inside each one. Choose a star and see what's waiting for you.</p>
+        <div class="wishes-grid" id="wishes-grid" aria-label="Twenty birthday wishes"></div>
+        <p class="wishes-hint">Every little light has something lovely to say. ✦</p>
+      </div>
+    </section>
+
+    <section class="letter-section center" id="letter">
+      <div class="section-inner">
+        <p class="eyebrow">Something to keep close</p>
+        <h2>A letter before<br><span class="gold-text">your 20th birthday</span></h2>
+        <p class="section-copy">A few words for the wonderful person stepping into a brand-new decade.</p>
+        <div class="envelope-wrap">
+          <button class="envelope-button" id="envelope-button" type="button" aria-expanded="false" aria-controls="birthday-letter" aria-label="Open your birthday letter">
+            <span class="envelope-back"></span>
+            <span class="envelope-letter-preview">A letter, written just for you…</span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-front"></span>
+            <span class="envelope-seal">✦</span>
+          </button>
+          <p class="envelope-caption" id="envelope-caption">Tap the envelope to open your letter</p>
+        </div>
+        <div class="letter-content" id="birthday-letter" aria-live="polite">
+          <div class="letter-paper"><span class="letter-greeting">Dear Birthday Star,</span>
+
+Before you step into your twenties, I just want to remind you of something.
+
+You are capable of so much more than you imagine. Never compare your journey with anyone else's. Everyone has their own timing, and yours is going to be beautiful in its own way.
+
+I hope your twenties bring you unforgettable adventures, achievements you are proud of, friendships that feel genuine and happiness that stays.
+
+Never stop being curious, never stop dreaming and never stop believing in yourself.
+
+You deserve to experience the very best this world has to offer.
+
+Here's to your final days as a teenager and the beginning of an amazing new chapter.
+
+Keep shining. <span class="letter-signoff">❤️</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section center" id="gallery">
+      <div class="section-inner">
+        <p class="eyebrow">Little moments, big memories</p>
+        <h2>Your own little<br><span class="gold-text">corner of the universe</span></h2>
+        <p class="section-copy">The best memories deserve a place among the stars. Add your favourite photos to make this space yours.</p>
+        <div class="gallery-toolbar">
+          <label class="upload-button">✧ &nbsp; Add your photos
+            <input id="photo-upload" type="file" accept="image/*" multiple aria-label="Choose photos to add to your gallery">
+          </label>
+          <span class="gallery-hint">Your photos stay on this device.</span>
+        </div>
+        <div class="photo-grid" id="photo-grid">
+          <div class="photo-empty" id="photo-empty"><div>✧<span>Add photographs to fill this little gallery with your memories.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section center" id="final-surprise">
+      <div class="section-inner">
+        <p class="eyebrow">The last little surprise</p>
+        <canvas class="final-canvas" id="final-canvas" aria-label="A galaxy of stars forming the number twenty"></canvas>
+        <div class="final-copy">
+          <h2><span class="gold-text">Your 20th chapter</span><br>is almost here!</h2>
+          <p class="final-date">29.12.2026</p>
+          <p class="final-note">Until then, enjoy every moment, keep smiling and remember how special you are.</p>
+          <p class="advance-shout">Happy advance birthday, you wonderful human! ❤️</p>
+          <p class="universe-signoff">The universe is waiting to celebrate you.</p>
+          <button class="outline-button replay-button" id="replay-button" type="button">↻ &nbsp; Replay the experience</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>MADE OF STARDUST, AND A LITTLE EXTRA LOVE &nbsp;✦&nbsp; 29.12.2026</footer>
+
+  <div class="wish-dialog" id="wish-dialog" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
+    <div class="dialog-card">
+      <button class="dialog-close" type="button" aria-label="Close wish">×</button>
+      <div class="dialog-star">✦</div>
+      <h3 id="wish-title">A wish for you</h3>
+      <p id="wish-message"></p>
+    </div>
+  </div>
+  <div class="photo-dialog" id="photo-dialog" role="dialog" aria-modal="true" aria-label="Enlarged photograph" hidden>
+    <button class="dialog-close" type="button" aria-label="Close enlarged photograph">×</button>
+    <img id="enlarged-photo" alt="">
+  </div>
+  <div class="birthday-mode" id="birthday-mode" role="dialog" aria-modal="true" aria-labelledby="birthday-title" hidden>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <button class="dialog-close birthday-close" id="birthday-close" type="button" aria-label="Close birthday celebration">×</button>
+    <div class="birthday-content">
+      <p class="eyebrow">12:06 AM · 29 December 2026</p>
+      <h2 id="birthday-title">Happy <span class="birthday-age">20th</span><br>Birthday!</h2>
+      <p>Today the whole universe celebrates you. May this new chapter bring you everything your heart has been quietly wishing for. Keep shining, Birthday Star. ❤️</p>
+      <button class="gold-button" id="celebrate-again" type="button">Celebrate again ✨</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const wishes = [
+        "May happiness find you in the big milestones and in the little ordinary moments in between.",
+        "May you feel strong, healthy and full of energy for every adventure ahead.",
+        "May your hard work open doors to a career that excites you and makes you proud.",
+        "May you see yourself the way the people who love you see you: capable, remarkable and enough.",
+        "May you meet every challenge with courage, and remember that asking for help is brave too.",
+        "May your life be filled with friends who show up, cheer you on and feel like home.",
+        "May the years ahead give you beautiful memories you'll find yourself smiling about for a long, long time.",
+        "May laughter sneak into even the most ordinary days and make them unforgettable.",
+        "May you build a future where you feel secure, independent and free to choose your own way.",
+        "May every new version of you be a little wiser, kinder and more at peace than the last.",
+        "May there always be a new place to see, a new road to take and a new adventure calling your name.",
+        "May you find a quiet, steady peace inside yourself, even when life gets loud.",
+        "May the dreams you've been carrying close find their way into your real, everyday life.",
+        "May the right opportunities meet your effort, and may you be ready to say yes when they do.",
+        "May you discover a strength in yourself that surprises you, especially on the difficult days.",
+        "May you trust your instincts, believe in what you bring and back yourself every step of the way.",
+        "May the next chapter be full of firsts, wonderful surprises and stories worth telling.",
+        "May you give and receive love that is generous, genuine and always kind.",
+        "May the future you're building make you look back and think: I'm so glad I kept going.",
+        "May every year ahead bring you at least twenty new reasons to smile—and then some."
+      ];
+
+      const gate = document.getElementById("midnight-gate");
+      document.getElementById("discover-button").addEventListener("click", () => {
+        gate.classList.add("is-open");
+        window.setTimeout(() => document.getElementById("home").scrollIntoView({ behavior: "smooth" }), 180);
+      });
+      document.getElementById("replay-button").addEventListener("click", () => {
+        gate.classList.remove("is-open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      const cursorGlow = document.getElementById("cursor-glow");
+      if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.addEventListener("pointermove", (event) => {
+          cursorGlow.style.left = `${event.clientX}px`;
+          cursorGlow.style.top = `${event.clientY}px`;
+          cursorGlow.classList.add("is-visible");
+        }, { passive: true });
+        document.addEventListener("pointerleave", () => cursorGlow.classList.remove("is-visible"));
+      }
+      document.querySelectorAll("[data-scroll]").forEach((button) => {
+        button.addEventListener("click", () => document.querySelector(button.dataset.scroll).scrollIntoView({ behavior: "smooth" }));
+      });
+
+      const wishesGrid = document.getElementById("wishes-grid");
+      const wishDialog = document.getElementById("wish-dialog");
+      const wishMessage = document.getElementById("wish-message");
+      wishes.forEach((wish, index) => {
+        const button = document.createElement("button");
+        button.className = "wish-star";
+        button.type = "button";
+        button.setAttribute("aria-label", `Open birthday wish ${index + 1}`);
+        button.innerHTML = `<span class="star-shape" aria-hidden="true">✦</span><span class="star-number">${String(index + 1).padStart(2, "0")}</span>`;
+        button.addEventListener("click", () => {
+          button.classList.add("selected");
+          wishMessage.textContent = wish;
+          wishDialog.hidden = false;
+          document.body.classList.add("modal-open");
+          wishDialog.querySelector(".dialog-close").focus();
+        });
+        wishesGrid.appendChild(button);
+      });
+
+      const photoDialog = document.getElementById("photo-dialog");
+      const enlargedPhoto = document.getElementById("enlarged-photo");
+      document.getElementById("photo-upload").addEventListener("change", (event) => {
+        const files = Array.from(event.target.files || []).filter((file) => file.type.startsWith("image/"));
+        if (!files.length) return;
+        const emptyState = document.getElementById("photo-empty");
+        if (emptyState) emptyState.remove();
+        const photoGrid = document.getElementById("photo-grid");
+        files.forEach((file) => {
+          const source = URL.createObjectURL(file);
+          const figure = document.createElement("figure");
+          figure.className = "polaroid";
+          figure.style.setProperty("--tilt", `${(Math.random() * 5 - 2.5).toFixed(1)}deg`);
+          const image = document.createElement("img");
+          image.src = source;
+          image.alt = file.name.replace(/\.[^.]+$/, "");
+          image.loading = "lazy";
+          const caption = document.createElement("figcaption");
+          caption.textContent = file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ") || "A little memory";
+          figure.append(image, caption);
+          figure.addEventListener("click", () => {
+            enlargedPhoto.src = source;
+            enlargedPhoto.alt = image.alt;
+            photoDialog.hidden = false;
+            document.body.classList.add("modal-open");
+            photoDialog.querySelector(".dialog-close").focus();
+          });
+          photoGrid.appendChild(figure);
+        });
+        event.target.value = "";
+      });
+
+      function closeDialog(dialog) {
+        dialog.hidden = true;
+        document.body.classList.remove("modal-open");
+      }
+      document.querySelectorAll(".dialog-close").forEach((button) => {
+        button.addEventListener("click", () => closeDialog(button.closest('[role="dialog"]')));
+      });
+      [wishDialog, photoDialog].forEach((dialog) => {
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) closeDialog(dialog);
+        });
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          [wishDialog, photoDialog].forEach((dialog) => { if (!dialog.hidden) closeDialog(dialog); });
+          if (!document.getElementById("birthday-mode").hidden) closeBirthdayMode();
+        }
+      });
+
+      const envelopeButton = document.getElementById("envelope-button");
+      const letterContent = document.getElementById("birthday-letter");
+      envelopeButton.addEventListener("click", () => {
+        const opened = envelopeButton.classList.toggle("opened");
+        envelopeButton.setAttribute("aria-expanded", String(opened));
+        letterContent.classList.toggle("revealed", opened);
+        document.getElementById("envelope-caption").textContent = opened ? "A little reminder for the road ahead" : "Tap the envelope to open your letter";
+      });
+
+      // 29 December 2026, 00:06 in India Standard Time (UTC+05:30).
+      const birthdayUtc = Date.UTC(2026, 11, 28, 18, 36, 0);
+      const countdownIds = ["days", "hours", "minutes", "seconds"].map((id) => document.getElementById(id));
+      const birthdayMode = document.getElementById("birthday-mode");
+      let birthdayTriggered = false;
+      function updateCountdown() {
+        const remaining = birthdayUtc - Date.now();
+        if (remaining <= 0) {
+          countdownIds.forEach((node) => { node.textContent = "00"; });
+          document.getElementById("countdown-grid").hidden = true;
+          document.getElementById("countdown-dial").hidden = true;
+          document.getElementById("advance-note").hidden = true;
+          document.getElementById("countdown-celebration").hidden = false;
+          if (!birthdayTriggered) {
+            birthdayTriggered = true;
+            openBirthdayMode();
+          }
+          return;
+        }
+        const totalSeconds = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        [days, hours, minutes, seconds].forEach((value, index) => {
+          countdownIds[index].textContent = String(value).padStart(index === 0 ? 1 : 2, "0");
+        });
+        const elapsed = Math.max(0, Math.min(1, 1 - remaining / (365.25 * 86400000)));
+        document.getElementById("countdown-dial").style.setProperty("--progress", `${(elapsed * 100).toFixed(3)}%`);
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const messageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            const text = card.textContent;
+            card.setAttribute("aria-label", text);
+            card.classList.add("visible");
+            if (reducedMotion) {
+              card.textContent = text;
+            } else {
+              card.textContent = "";
+              card.classList.add("typing");
+              let position = 0;
+              const typeNext = () => {
+                position = Math.min(text.length, position + 2);
+                card.textContent = text.slice(0, position);
+                if (position < text.length) {
+                  window.setTimeout(typeNext, 22);
+                } else {
+                  card.classList.remove("typing");
+                }
+              };
+              typeNext();
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .22 });
+      document.querySelectorAll(".message-card").forEach((card, index) => {
+        card.style.transitionDelay = `${index * 100}ms`;
+        messageObserver.observe(card);
+      });
+
+      let audioContext;
+      let masterGain;
+      let musicPlaying = false;
+      let muted = false;
+      const soundToggle = document.getElementById("sound-toggle");
+      const muteToggle = document.getElementById("mute-toggle");
+      function setSoundLabel() {
+        const label = soundToggle.querySelector(".sound-label");
+        label.textContent = musicPlaying ? "Pause" : "Play";
+        soundToggle.setAttribute("aria-pressed", String(musicPlaying));
+        soundToggle.setAttribute("aria-label", musicPlaying ? "Pause ambient background music" : "Play ambient background music");
+        soundToggle.querySelector(".sound-icon").textContent = musicPlaying ? "Ⅱ" : "▶";
+        muteToggle.querySelector(".sound-label").textContent = muted ? "Unmute" : "Mute";
+        muteToggle.querySelector(".sound-icon").textContent = muted ? "♪" : "♫";
+        muteToggle.setAttribute("aria-pressed", String(muted));
+        muteToggle.setAttribute("aria-label", muted ? "Unmute ambient background music" : "Mute ambient background music");
+        muteToggle.disabled = !audioContext;
+      }
+      function startAmbientMusic() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          soundToggle.querySelector(".sound-label").textContent = "Unavailable";
+          soundToggle.disabled = true;
+          return;
+        }
+        if (!audioContext) {
+          audioContext = new AudioContextClass();
+          masterGain = audioContext.createGain();
+          masterGain.gain.value = 0;
+          masterGain.connect(audioContext.destination);
+          const notes = [130.81, 164.81, 196, 261.63, 329.63];
+          notes.forEach((frequency, index) => {
+            const oscillator = audioContext.createOscillator();
+            const voice = audioContext.createGain();
+            oscillator.type = index === 3 ? "sine" : "triangle";
+            oscillator.frequency.value = frequency;
+            voice.gain.value = index === 0 ? .08 : .035;
+            oscillator.connect(voice);
+            voice.connect(masterGain);
+            oscillator.start();
+          });
+          const lfo = audioContext.createOscillator();
+          const lfoGain = audioContext.createGain();
+          lfo.frequency.value = .08;
+          lfoGain.gain.value = .018;
+          lfo.connect(lfoGain);
+          lfoGain.connect(masterGain.gain);
+          lfo.start();
+        }
+        audioContext.resume();
+        musicPlaying = true;
+        syncMusicVolume(.8);
+        setSoundLabel();
+      }
+      function syncMusicVolume(timeConstant) {
+        if (!masterGain || !audioContext) return;
+        masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+        masterGain.gain.setTargetAtTime(musicPlaying && !muted ? .055 : 0, audioContext.currentTime, timeConstant);
+      }
+      soundToggle.addEventListener("click", () => {
+        if (!musicPlaying) {
+          startAmbientMusic();
+        } else {
+          musicPlaying = false;
+          syncMusicVolume(.18);
+          window.setTimeout(() => {
+            if (!musicPlaying && audioContext) audioContext.suspend();
+          }, 600);
+          setSoundLabel();
+        }
+      });
+      muteToggle.addEventListener("click", () => {
+        muted = !muted;
+        if (musicPlaying && audioContext && audioContext.state === "suspended") audioContext.resume();
+        syncMusicVolume(.3);
+        setSoundLabel();
+      });
+
+      const finalCanvas = document.getElementById("final-canvas");
+      const finalContext = finalCanvas.getContext("2d");
+      let finalParticles = [];
+      let finalAnimationFrame;
+      let finalResizeObserver;
+      let finalVisibilityObserver;
+      let finalVisible = false;
+      let drawFinalFrame;
+      function createFinalReveal() {
+        cancelAnimationFrame(finalAnimationFrame);
+        finalAnimationFrame = 0;
+        const bounds = finalCanvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
+        finalCanvas.width = Math.max(1, Math.floor(bounds.width * ratio));
+        finalCanvas.height = Math.max(1, Math.floor(bounds.height * ratio));
+        finalContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const width = bounds.width;
+        const height = bounds.height;
+        const sample = document.createElement("canvas");
+        const sampleContext = sample.getContext("2d", { willReadFrequently: true });
+        sample.width = Math.floor(width);
+        sample.height = Math.floor(height);
+        sampleContext.fillStyle = "#fff";
+        sampleContext.textAlign = "center";
+        sampleContext.textBaseline = "middle";
+        sampleContext.font = `600 ${Math.min(height * .76, width * .54)}px ${getComputedStyle(document.body).fontFamily}`;
+        sampleContext.fillText("20", width / 2, height / 2);
+        const pixels = sampleContext.getImageData(0, 0, sample.width, sample.height).data;
+        const targets = [];
+        const step = width < 500 ? 5 : 6;
+        for (let y = 0; y < sample.height; y += step) {
+          for (let x = 0; x < sample.width; x += step) {
+            if (pixels[(y * sample.width + x) * 4 + 3] > 100) targets.push({ x, y });
+          }
+        }
+        const count = Math.min(targets.length, width < 500 ? 1800 : 3200);
+        finalParticles = Array.from({ length: count }, (_, index) => {
+          const target = targets[Math.floor(index * targets.length / count)];
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            tx: target.x,
+            ty: target.y,
+            size: Math.random() * 1.8 + .7,
+            phase: Math.random() * Math.PI * 2,
+            speed: .018 + Math.random() * .025,
+            hue: Math.random() < .18 ? 272 : Math.random() < .14 ? 333 : 42
+          };
+        });
+        const begin = performance.now();
+        drawFinalFrame = function draw(now) {
+          const elapsed = now - begin;
+          finalContext.clearRect(0, 0, width, height);
+          finalParticles.forEach((particle) => {
+            const gather = Math.min(1, Math.max(0, (elapsed - 300) / 2300));
+            const ease = 1 - Math.pow(1 - gather, 3);
+            const jitter = 1 - ease;
+            particle.x += (particle.tx - particle.x) * particle.speed;
+            particle.y += (particle.ty - particle.y) * particle.speed;
+            const x = particle.x + Math.sin(now * .001 + particle.phase) * 3 * jitter;
+            const y = particle.y + Math.cos(now * .0011 + particle.phase) * 3 * jitter;
+            const alpha = .58 + Math.sin(now * .002 + particle.phase) * .34;
+            finalContext.beginPath();
+            finalContext.fillStyle = `hsla(${particle.hue}, 92%, ${particle.hue === 42 ? 75 : 82}%, ${alpha})`;
+            finalContext.shadowColor = `hsla(${particle.hue}, 95%, 73%, .85)`;
+            finalContext.shadowBlur = particle.size * (gather > .8 ? 8 : 5);
+            finalContext.arc(x, y, particle.size, 0, Math.PI * 2);
+            finalContext.fill();
+          });
+          finalContext.shadowBlur = 0;
+          finalAnimationFrame = finalVisible ? requestAnimationFrame(drawFinalFrame) : 0;
+        };
+        if (finalVisible) finalAnimationFrame = requestAnimationFrame(drawFinalFrame);
+      }
+      finalResizeObserver = new ResizeObserver(() => {
+        window.clearTimeout(finalResizeObserver.timer);
+        finalResizeObserver.timer = window.setTimeout(createFinalReveal, 180);
+      });
+      finalResizeObserver.observe(finalCanvas);
+      finalVisibilityObserver = new IntersectionObserver(([entry]) => {
+        finalVisible = entry.isIntersecting;
+        if (finalVisible && !finalAnimationFrame && drawFinalFrame) {
+          drawFinalFrame(performance.now());
+        } else if (!finalVisible && finalAnimationFrame) {
+          cancelAnimationFrame(finalAnimationFrame);
+          finalAnimationFrame = 0;
+        }
+      }, { rootMargin: "100px" });
+      finalVisibilityObserver.observe(finalCanvas);
+
+      let threeRenderer;
+      let threeFrame;
+      async function initUniverse() {
+        if (reducedMotion) return;
+        const canvas = document.getElementById("universe");
+        try {
+          const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js");
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, .1, 1000);
+          camera.position.z = 80;
+          threeRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });
+          threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          threeRenderer.setSize(window.innerWidth, window.innerHeight);
+          const count = window.innerWidth < 650 ? 2200 : 5000;
+          const positions = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+          const palette = [[1, .84, .57], [.78, .65, 1], [.64, .75, 1], [1, .7, .83], [1, 1, 1]];
+          for (let i = 0; i < count; i++) {
+            positions[i * 3] = (Math.random() - .5) * 240;
+            positions[i * 3 + 1] = (Math.random() - .5) * 145;
+            positions[i * 3 + 2] = (Math.random() - .5) * 110;
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            colors.set(color, i * 3);
+          }
+          const geometry = new THREE.BufferGeometry();
+          geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+          geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+          const material = new THREE.PointsMaterial({ size: 1.05, vertexColors: true, transparent: true, opacity: .78, sizeAttenuation: true });
+          const stars = new THREE.Points(geometry, material);
+          scene.add(stars);
+          const clock = new THREE.Clock();
+          function render() {
+            const elapsed = clock.getElapsedTime();
+            stars.rotation.y = elapsed * .008;
+            stars.rotation.x = Math.sin(elapsed * .05) * .025;
+            threeRenderer.render(scene, camera);
+            threeFrame = requestAnimationFrame(render);
+          }
+          render();
+          window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            threeRenderer.setSize(window.innerWidth, window.innerHeight);
+          }, { passive: true });
+          document.addEventListener("visibilitychange", () => {
+            if (document.hidden) cancelAnimationFrame(threeFrame);
+            else render();
+          });
+        } catch (error) {
+          console.warn("The 3D starfield could not be initialized; the CSS galaxy remains active.", error);
+          threeRenderer = null;
+        }
+      }
+      function initAnimations() {
+        if (window.gsap && !reducedMotion) {
+          window.gsap.from(".hero-inner > *", { opacity: 0, y: 20, stagger: .13, duration: 1, delay: .2, ease: "power2.out" });
+          window.gsap.from(".countdown-shell", { opacity: 0, y: 28, duration: 1, ease: "power2.out",
+            scrollTrigger: { trigger: ".countdown-shell", start: "top 82%" } });
+        }
+      }
+      function openBirthdayMode() {
+        birthdayMode.hidden = false;
+        document.body.classList.add("modal-open");
+        startFireworks();
+      }
+      function closeBirthdayMode() {
+        birthdayMode.hidden = true;
+        document.body.classList.remove("modal-open");
+        if (fireworksFrame) cancelAnimationFrame(fireworksFrame);
+      }
+      document.getElementById("birthday-close").addEventListener("click", closeBirthdayMode);
+      document.getElementById("celebrate-again").addEventListener("click", startFireworks);
+
+      const fireworksCanvas = document.getElementById("fireworks");
+      const fireworksContext = fireworksCanvas.getContext("2d");
+      let fireworksFrame;
+      let fireworksParticles = [];
+      function startFireworks() {
+        cancelAnimationFrame(fireworksFrame);
+        const resize = () => {
+          const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+          fireworksCanvas.width = window.innerWidth * ratio;
+          fireworksCanvas.height = window.innerHeight * ratio;
+          fireworksContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        };
+        resize();
+        fireworksParticles = [];
+        function launch() {
+          const palette = ["#ffe4a6", "#f7b7dc", "#cdb4ff", "#fff4d6"];
+          for (let burst = 0; burst < 2; burst++) {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * .58;
+            const hue = palette[Math.floor(Math.random() * palette.length)];
+            for (let i = 0; i < 38; i++) {
+              const angle = Math.PI * 2 * i / 38;
+              const speed = 1 + Math.random() * 4;
+              fireworksParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color: hue });
+            }
+          }
+        }
+        let lastLaunch = 0;
+        function draw(now) {
+          fireworksContext.fillStyle = "rgba(6,5,14,.18)";
+          fireworksContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
+          if (now - lastLaunch > 560) { launch(); lastLaunch = now; }
+          fireworksParticles = fireworksParticles.filter((particle) => particle.life > .03);
+          fireworksParticles.forEach((particle) => {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.vy += .025;
+            particle.life *= .985;
+            fireworksContext.globalAlpha = particle.life;
+            fireworksContext.fillStyle = particle.color;
+            fireworksContext.shadowColor = particle.color;
+            fireworksContext.shadowBlur = 12;
+            fireworksContext.beginPath();
+            fireworksContext.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+            fireworksContext.fill();
+          });
+          fireworksContext.globalAlpha = 1;
+          fireworksContext.shadowBlur = 0;
+          fireworksFrame = requestAnimationFrame(draw);
+        }
+        draw(performance.now());
+      }
+
+      if (window.gsap && window.gsap.registerPlugin && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+      }
+      initUniverse();
+      initAnimations();
+      window.addEventListener("pagehide", () => {
+        cancelAnimationFrame(finalAnimationFrame);
+        cancelAnimationFrame(threeFrame);
+        cancelAnimationFrame(fireworksFrame);
+        finalResizeObserver.disconnect();
+        finalVisibilityObserver.disconnect();
+        if (threeRenderer) threeRenderer.dispose();
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>
